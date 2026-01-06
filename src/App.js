@@ -6,7 +6,9 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Responsive
   import DiseaseDetection from './DiseaseDetection';
   import Chatbot from './Chatbot'; 
   import GovernmentSchemes from './GovernmentSchemes';
-
+import CropComparison from './CropComparison';
+import FarmingCalendar from './FarmingCalendar';
+import DiseasePreventionCharts from './DiseasePreventionCharts';
 
 // COLOR SCHEME - 7 vibrant colors
 const COLORS = {
@@ -560,6 +562,109 @@ const CROPS_DB = {
       {month: 'Nov', price: 1950, demand: 76}, {month: 'Dec', price: 2000, demand: 80}
     ]
   },
+  potato: {
+    id: 'potato',
+    name: 'Potato',
+    emoji: '🥔',
+    season: 'Rabi (Oct-Nov)',
+    duration: '90-110 days',
+    N: 60, P: 40, K: 50,
+    temp: 20, hum: 65, pH: 6.0, rain: 500,
+    price: '₹1,200/q',
+    yield: '80-100q/ac',
+    cost: '₹60,000',
+    revenue: '₹96,000-1,20,000',
+    profit: '₹40,000-80,000',
+    desc: 'Major vegetable crop. Requires cool weather for tuber formation. High productivity crop.',
+    images: ['https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=800&h=600&fit=crop'],
+    cultivation: 'Plant 30-40gm tubers at 60×20cm on ridges → Earthing up twice → Avoid sunlight exposure',
+    fertilizers: 'Basal: FYM 10 tons + DAP 80kg + MOP 50kg | Top-1 (30d): Urea 40kg | Top-2 (50d): Urea 30kg',
+    selling: 'Cold storage units • Vegetable markets • Processing units (chips/fries) • Direct retail • Export',
+    videos: [{ title: 'Potato Farming Complete', url: 'https://youtube.com/results?search_query=potato+farming', views: 780000 }],
+    markets: [
+      {month: 'Jan', price: 1150, demand: 92},
+      {month: 'Feb', price: 1180, demand: 94},
+      {month: 'Mar', price: 1220, demand: 97},
+      {month: 'Apr', price: 1250, demand: 98},
+      {month: 'May', price: 1280, demand: 95},
+      {month: 'Jun', price: 1250, demand: 90},
+      {month: 'Jul', price: 1200, demand: 85},
+      {month: 'Aug', price: 1180, demand: 83},
+      {month: 'Sep', price: 1150, demand: 80},
+      {month: 'Oct', price: 1170, demand: 85},
+      {month: 'Nov', price: 1200, demand: 88},
+      {month: 'Dec', price: 1220, demand: 90}
+    ]
+  },
+
+  onion: {
+    id: 'onion',
+    name: 'Onion',
+    emoji: '🧅',
+    season: 'Kharif/Rabi',
+    duration: '120-150 days',
+    N: 50, P: 40, K: 40,
+    temp: 20, hum: 60, pH: 6.5, rain: 600,
+    price: '₹2,500/q',
+    yield: '100-150q/ac',
+    cost: '₹45,000',
+    revenue: '₹2,50,000-3,75,000',
+    profit: '₹60,000-3,00,000',
+    desc: 'High value vegetable crop. Price varies significantly throughout year. Good storage potential.',
+    images: ['https://images.unsplash.com/photo-1580201092675-a0a6a6cafbb7?w=800&h=600&fit=crop'],
+    cultivation: 'Transplant 40-day seedlings at 15×10cm → Stop irrigation 15 days before harvest → Cure for storage',
+    fertilizers: 'Basal: FYM 10 tons + DAP 50kg + MOP 30kg | Top-1 (25d): Urea 40kg | Top-2 (45d): Urea 30kg',
+    selling: 'APMC mandis • Cold storage • Processing units • Export market • Direct retail • Online platforms',
+    videos: [{ title: 'Onion Farming Profit', url: 'https://youtube.com/results?search_query=onion+farming', views: 920000 }],
+    markets: [
+      {month: 'Jan', price: 2200, demand: 90},
+      {month: 'Feb', price: 2400, demand: 92},
+      {month: 'Mar', price: 2600, demand: 95},
+      {month: 'Apr', price: 2800, demand: 97},
+      {month: 'May', price: 3000, demand: 98},
+      {month: 'Jun', price: 2700, demand: 95},
+      {month: 'Jul', price: 2500, demand: 90},
+      {month: 'Aug', price: 2300, demand: 85},
+      {month: 'Sep', price: 2100, demand: 82},
+      {month: 'Oct', price: 2200, demand: 85},
+      {month: 'Nov', price: 2400, demand: 88},
+      {month: 'Dec', price: 2500, demand: 90}
+    ]
+  },
+  onion: {
+    id: 'onion',
+    name: 'Onion',
+    emoji: '🧅',
+    season: 'Kharif/Rabi',
+    duration: '120-150 days',
+    N: 50, P: 40, K: 40,
+    temp: 20, hum: 60, pH: 6.5, rain: 600,
+    price: '₹2,500/q',
+    yield: '100-150q/ac',
+    cost: '₹45,000',
+    revenue: '₹2,50,000-3,75,000',
+    profit: '₹60,000-3,00,000',
+    desc: 'High value vegetable crop. Price varies significantly throughout year. Good storage potential.',
+    images: ['https://images.unsplash.com/photo-1580201092675-a0a6a6cafbb7?w=800&h=600&fit=crop'],
+    cultivation: 'Transplant 40-day seedlings at 15×10cm → Stop irrigation 15 days before harvest → Cure for storage',
+    fertilizers: 'Basal: FYM 10 tons + DAP 50kg + MOP 30kg | Top-1 (25d): Urea 40kg | Top-2 (45d): Urea 30kg',
+    selling: 'APMC mandis • Cold storage • Processing units • Export market • Direct retail • Online platforms',
+    videos: [{ title: 'Onion Farming Profit', url: 'https://youtube.com/results?search_query=onion+farming', views: 920000 }],
+    markets: [
+      {month: 'Jan', price: 2200, demand: 90},
+      {month: 'Feb', price: 2400, demand: 92},
+      {month: 'Mar', price: 2600, demand: 95},
+      {month: 'Apr', price: 2800, demand: 97},
+      {month: 'May', price: 3000, demand: 98},
+      {month: 'Jun', price: 2700, demand: 95},
+      {month: 'Jul', price: 2500, demand: 90},
+      {month: 'Aug', price: 2300, demand: 85},
+      {month: 'Sep', price: 2100, demand: 82},
+      {month: 'Oct', price: 2200, demand: 85},
+      {month: 'Nov', price: 2400, demand: 88},
+      {month: 'Dec', price: 2500, demand: 90}
+    ]
+  },
 
   soybean: {
     id: 'soybean', name: 'Soybean', emoji: '🫛', season: 'Kharif', duration: '90-120d',
@@ -600,6 +705,7 @@ const CROPS_DB = {
       {month: 'Nov', price: 320, demand: 90}, {month: 'Dec', price: 325, demand: 92}
     ]
   }
+  
 
 };
 // MAIN APP COMPONENT
@@ -775,7 +881,8 @@ function App() {
           {/* Title Section */}
           <div style={{ textAlign: 'center', marginBottom: '40px' }}>
             <h2 style={{ color: 'white', fontSize: '46px', fontWeight: 'bold', marginBottom: '15px', textShadow: '2px 2px 4px rgba(0,0,0,0.3)' }}>
-              AI-Powered Crop Recommendations
+                Multi-Criteria Crop Recommendation
+System using  Real-Time Data
             </h2>
             <p style={{ color: '#e8f5e9', fontSize: '20px', maxWidth: '700px', margin: '0 auto', lineHeight: '1.6' }}>
               Get personalized crop suggestions based on soil parameters, weather conditions, and market trends
@@ -1171,6 +1278,81 @@ function App() {
   <span style={{ fontSize: '20px' }}>🏛️</span>
   Government Schemes
 </button>
+<button
+  onClick={() => setCurrentView('calendar')}
+  style={{
+    padding: '15px 40px',
+    background: 'linear-gradient(135deg, #f59e0b, #d97706)',
+    color: 'white',
+    border: '2px solid rgba(255,255,255,0.3)',
+    borderRadius: '12px',
+    fontSize: '16px',
+    fontWeight: 'bold',
+    cursor: 'pointer',
+    transition: 'all 0.3s',
+    boxShadow: '0 4px 15px rgba(245, 158, 11, 0.4)',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '10px'
+  }}
+  onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-2px)'}
+  onMouseOut={(e) => e.currentTarget.style.transform = 'translateY(0)'}
+>
+  <span style={{ fontSize: '20px' }}>📅</span>
+  Farming Calendar
+</button>
+<button
+  onClick={() => setCurrentView('comparison')}
+  style={{
+    padding: '15px 40px',
+    background: 'linear-gradient(135deg, #10B981, #059669)',
+    color: 'white',
+    border: '2px solid rgba(255,255,255,0.3)',
+    borderRadius: '12px',
+    fontSize: '16px',
+    fontWeight: 'bold',
+    cursor: 'pointer',
+    transition: 'all 0.3s',
+    boxShadow: '0 4px 15px rgba(16, 185, 129, 0.4)',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '10px'
+  }}
+  onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-2px)'}
+  onMouseOut={(e) => e.currentTarget.style.transform = 'translateY(0)'}
+>
+  <span style={{ fontSize: '20px' }}>📊</span>
+  Compare Crops
+</button>
+<button
+  onClick={() => setCurrentView('diseasePreventionCharts')}
+  style={{
+    padding: '15px 40px',
+    background: 'linear-gradient(135deg, #ef4444, #dc2626)',
+    color: 'white',
+    border: '2px solid rgba(255,255,255,0.3)',
+    borderRadius: '12px',
+    fontSize: '16px',
+    fontWeight: 'bold',
+    cursor: 'pointer',
+    transition: 'all 0.3s',
+    boxShadow: '0 4px 15px rgba(239, 68, 68, 0.4)',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '10px'
+  }}
+  onMouseOver={(e) => {
+    e.currentTarget.style.transform = 'translateY(-2px)';
+    e.currentTarget.style.boxShadow = '0 6px 20px rgba(239, 68, 68, 0.6)';
+  }}
+  onMouseOut={(e) => {
+    e.currentTarget.style.transform = 'translateY(0)';
+    e.currentTarget.style.boxShadow = '0 4px 15px rgba(239, 68, 68, 0.4)';
+  }}
+>
+  <span style={{ fontSize: '20px' }}>🛡️</span>
+  Disease Prevention & Charts
+</button>
 </div>
         </div>
       </div>
@@ -1195,6 +1377,30 @@ function App() {
 >
   🔬 Disease Detector
 </button>
+<button
+  onClick={() => setCurrentView('diseasePreventionCharts')}
+  style={{
+    padding: '15px 40px',
+    background: 'linear-gradient(135deg, #ef4444, #dc2626)',
+    color: 'white',
+    border: '2px solid rgba(255,255,255,0.3)',
+    borderRadius: '12px',
+    fontSize: '16px',
+    fontWeight: 'bold',
+    cursor: 'pointer',
+    transition: 'all 0.3s',
+    boxShadow: '0 4px 15px rgba(239, 68, 68, 0.4)',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '10px'
+  }}
+  onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-2px)'}
+  onMouseOut={(e) => e.currentTarget.style.transform = 'translateY(0)'}
+>
+  <span style={{ fontSize: '20px' }}>🛡️</span>
+  Disease Prevention & Charts
+</button>
+
           </div>
         </div>
         
@@ -1951,7 +2157,12 @@ return (
     {currentView === 'browse' && <BrowsePage />}
     {currentView === 'detail' && <DetailPage />}
     {currentView === 'disease' && <DiseaseDetection onBack={() => setCurrentView('home')} />}
+      {currentView === 'diseasePreventionCharts' && (
+  <DiseasePreventionCharts onBack={() => setCurrentView('home')} />
+)}
        {currentView === 'schemes' && <GovernmentSchemes onBack={() => setCurrentView('home')} />}
+        {currentView === 'comparison' && <CropComparison onBack={() => setCurrentView('home')} crops={CROPS_DB} />}
+          {currentView === 'calendar' && <FarmingCalendar onBack={() => setCurrentView('home')} />}
        {/* ADD CHATBOT HERE - Available on ALL pages */}
     <Chatbot />
   </div>
