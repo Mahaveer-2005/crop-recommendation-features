@@ -2,6 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, 
   RadarChart, Radar, PolarGrid, PolarAngleAxis, PolarRadiusAxis, LineChart, Line, 
   PieChart, Pie, Cell, AreaChart, Area } from 'recharts';
+  import SoilHealthReport from './SoilHealthReport';
+  import DiseaseDetection from './DiseaseDetection';
+  import Chatbot from './Chatbot'; 
+  import GovernmentSchemes from './GovernmentSchemes';
+
 
 // COLOR SCHEME - 7 vibrant colors
 const COLORS = {
@@ -595,6 +600,7 @@ const CROPS_DB = {
       {month: 'Nov', price: 320, demand: 90}, {month: 'Dec', price: 325, demand: 92}
     ]
   }
+
 };
 // MAIN APP COMPONENT
 function App() {
@@ -607,6 +613,7 @@ function App() {
     N: 60, P: 50, K: 50, ph: 6.8, temp: 26, hum: 70, rain: 900
   });
   const [recommendations, setRecommendations] = useState([]);
+ 
 
   // REAL-TIME WEATHER FETCH using OpenWeatherMap API
   useEffect(() => {
@@ -850,11 +857,13 @@ function App() {
                   </label>
                   <input
                     id="nitrogen"
-                      name="nitrogen"
+                    name="nitrogen"
                     type="number"
-                        value={soilData.N}
-                    onChange={(e) => handleInputChange('N', e.target.value)}
-                      style={{
+                    value={soilData.N}
+                    onChange={(e) => {
+                      setSoilData({...soilData, N: e.target.value === '' ? '' : Number(e.target.value)});
+                    }}
+                    style={{
                       width: '100%',
                       padding: '16px 20px',
                       border: 'none',
@@ -875,13 +884,15 @@ function App() {
                   <label htmlFor="phosphorus" style={{ display: 'block', marginBottom: '8px', color: 'white', fontWeight: '700', fontSize: '15px', textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}>
                     Phosphorus (P) - kg/ha
                   </label>
-                       <input
-  id="phosphorus"
-  name="phosphorus"
-  type="number"
-  value={soilData.P}
-  onChange={(e) => handleInputChange('P', e.target.value)}
-  style={{
+                  <input
+                    id="phosphorus"
+                    name="phosphorus"
+                    type="number"
+                    value={soilData.P}
+                    onChange={(e) => {
+                      setSoilData({...soilData, P: e.target.value === '' ? '' : Number(e.target.value)});
+                    }}
+                    style={{
                       width: '100%',
                       padding: '16px 20px',
                       border: 'none',
@@ -903,12 +914,14 @@ function App() {
                     Potassium (K) - kg/ha
                   </label>
                   <input
-  id="potassium"
-  name="potassium"
-  type="number"
-  value={soilData.K}
-  onChange={(e) => handleInputChange('K', e.target.value)}
-  style={{
+                    id="potassium"
+                    name="potassium"
+                    type="number"
+                    value={soilData.K}
+                    onChange={(e) => {
+                      setSoilData({...soilData, K: e.target.value === '' ? '' : Number(e.target.value)});
+                    }}
+                    style={{
                       width: '100%',
                       padding: '16px 20px',
                       border: 'none',
@@ -930,13 +943,15 @@ function App() {
                     pH Level
                   </label>
                   <input
-  id="ph"
-  name="ph"
-  type="number"
-  step="0.1"
-  value={soilData.ph}
-  onChange={(e) => handleInputChange('ph', e.target.value)}
-  style={{
+                    id="ph"
+                    name="ph"
+                    type="number"
+                    step="0.1"
+                    value={soilData.ph}
+                    onChange={(e) => {
+                      setSoilData({...soilData, ph: e.target.value === '' ? '' : Number(e.target.value)});
+                    }}
+                    style={{
                       width: '100%',
                       padding: '16px 20px',
                       border: 'none',
@@ -958,12 +973,14 @@ function App() {
                     Temperature - °C
                   </label>
                   <input
-  id="temperature"
-  name="temperature"
-  type="number"
-  value={soilData.temp}
-  onChange={(e) => handleInputChange('temp', e.target.value)}
-  style={{
+                    id="temperature"
+                    name="temperature"
+                    type="number"
+                    value={soilData.temp}
+                    onChange={(e) => {
+                      setSoilData({...soilData, temp: e.target.value === '' ? '' : Number(e.target.value)});
+                    }}
+                    style={{
                       width: '100%',
                       padding: '16px 20px',
                       border: 'none',
@@ -985,12 +1002,14 @@ function App() {
                     Humidity - %
                   </label>
                   <input
-  id="humidity"
-  name="humidity"
-  type="number"
-  value={soilData.hum}
-  onChange={(e) => handleInputChange('hum', e.target.value)}
-  style={{
+                    id="humidity"
+                    name="humidity"
+                    type="number"
+                    value={soilData.hum}
+                    onChange={(e) => {
+                      setSoilData({...soilData, hum: e.target.value === '' ? '' : Number(e.target.value)});
+                    }}
+                    style={{
                       width: '100%',
                       padding: '16px 20px',
                       border: 'none',
@@ -1012,12 +1031,14 @@ function App() {
                     Rainfall - mm
                   </label>
                   <input
-  id="rainfall"
-  name="rainfall"
-  type="number"
-  value={soilData.rain}
-  onChange={(e) => handleInputChange('rain', e.target.value)}
-  style={{
+                    id="rainfall"
+                    name="rainfall"
+                    type="number"
+                    value={soilData.rain}
+                    onChange={(e) => {
+                      setSoilData({...soilData, rain: e.target.value === '' ? '' : Number(e.target.value)});
+                    }}
+                    style={{
                       width: '100%',
                       padding: '16px 20px',
                       border: 'none',
@@ -1066,26 +1087,91 @@ function App() {
             </div>
           </div>
 
-          {/* Browse Button */}
-          <div style={{ marginTop: '40px', textAlign: 'center' }}>
-            <button
-              onClick={() => setCurrentView('browse')}
-              style={{
-                padding: '15px 40px',
-                background: 'rgba(255,255,255,0.95)',
-                color: '#2d5016',
-                border: '2px solid white',
-                borderRadius: '12px',
-                fontSize: '16px',
-                fontWeight: 'bold',
-                cursor: 'pointer',
-                transition: 'all 0.3s',
-                boxShadow: '0 4px 15px rgba(0,0,0,0.2)'
-              }}
-            >
-              Browse All 29 Crops
-            </button>
-          </div>
+          {/* Action Buttons */}
+<div style={{ marginTop: '40px', display: 'flex', justifyContent: 'center', gap: '20px', flexWrap: 'wrap' }}>
+  <button
+    onClick={() => setCurrentView('browse')}
+    style={{
+      padding: '15px 40px',
+      background: 'rgba(182, 31, 31, 1)',
+      color: '#ffffffff',
+      border: '2px solid white',
+      borderRadius: '12px',
+      fontSize: '16px',
+      fontWeight: 'bold',
+      cursor: 'pointer',
+      transition: 'all 0.3s',
+      boxShadow: '0 4px 15px rgba(255, 255, 255, 1)',
+      display: 'flex',
+      alignItems: 'center',
+      gap: '10px'
+    }}
+    onMouseOver={(e) => {
+      e.currentTarget.style.transform = 'translateY(-2px)';
+      e.currentTarget.style.boxShadow = '0 6px 20px rgba(0,0,0,0.3)';
+    }}
+    onMouseOut={(e) => {
+      e.currentTarget.style.transform = 'translateY(0)';
+      e.currentTarget.style.boxShadow = '0 4px 15px rgba(0,0,0,0.2)';
+    }}
+  >
+    <span style={{ fontSize: '20px' }}>🌾</span>
+    Browse All 29 Crops
+  </button>
+
+  <button
+    onClick={() => setCurrentView('disease')}
+    style={{
+      padding: '15px 40px',
+      background: 'linear-gradient(135deg, #16a34a, #22c55e)',
+      color: 'white',
+      border: '2px solid rgba(255,255,255,0.3)',
+      borderRadius: '12px',
+      fontSize: '16px',
+      fontWeight: 'bold',
+      cursor: 'pointer',
+      transition: 'all 0.3s',
+      boxShadow: '0 4px 15px rgba(22,163,74,0.4)',
+      display: 'flex',
+      alignItems: 'center',
+      gap: '10px'
+    }}
+    onMouseOver={(e) => {
+      e.currentTarget.style.transform = 'translateY(-2px)';
+      e.currentTarget.style.boxShadow = '0 6px 20px rgba(22,163,74,0.6)';
+    }}
+    onMouseOut={(e) => {
+      e.currentTarget.style.transform = 'translateY(0)';
+      e.currentTarget.style.boxShadow = '0 4px 15px rgba(22,163,74,0.4)';
+    }}
+  >
+    <span style={{ fontSize: '20px' }}>🔬</span>
+    AI Disease Detector
+  </button>
+  <button
+  onClick={() => setCurrentView('schemes')}
+  style={{
+    padding: '15px 40px',
+    background: 'linear-gradient(135deg, #7c3aed, #a78bfa)',
+    color: 'white',
+    border: '2px solid rgba(255,255,255,0.3)',
+    borderRadius: '12px',
+    fontSize: '16px',
+    fontWeight: 'bold',
+    cursor: 'pointer',
+    transition: 'all 0.3s',
+    boxShadow: '0 4px 15px rgba(124, 58, 237, 0.4)',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '10px'
+  }}
+  onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-2px)'}
+  onMouseOut={(e) => e.currentTarget.style.transform = 'translateY(0)'}
+>
+  <span style={{ fontSize: '20px' }}>🏛️</span>
+  Government Schemes
+</button>
+</div>
         </div>
       </div>
     );
@@ -1098,15 +1184,28 @@ function App() {
           <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0 20px' }}>
             <h1 style={{ color: '#2d5016', margin: 0, fontSize: '28px', fontWeight: 'bold' }}> Top 6 Crop Recommendations</h1>
             <button 
-              onClick={() => setCurrentView('home')} 
-              style={{ background: '#609e3cff', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '14px' }}
-            >
-              ← Back to Home
-            </button>
+  onClick={() => setCurrentView('home')} 
+  style={{ background: '#609e3cff', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '14px' }}
+>
+  ← Back to Home
+</button>
+<button 
+  onClick={() => setCurrentView('disease')} 
+  style={{ background: '#16a34a', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '14px', marginLeft: '10px' }}
+>
+  🔬 Disease Detector
+</button>
           </div>
         </div>
+        
 
         <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 20px' }}>
+          {/* 👇 ADD SOIL HEALTH REPORT HERE - BEFORE THE GRID 👇 */}
+        <SoilHealthReport 
+          soilData={soilData} 
+          weather={weather}
+          recommendations={recommendations}
+        />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '30px' }}>
             {recommendations.map((crop, index) => (
               <div
@@ -1136,6 +1235,7 @@ function App() {
                   e.currentTarget.style.boxShadow = '0 10px 30px rgba(0,0,0,0.15)';
                   e.currentTarget.style.borderColor = 'transparent';
                 }}
+                
               >
                 {/* Rank Badge */}
                 <div style={{ position: 'absolute', top: '15px', right: '15px', background: CHART_COLORS[index], color: 'white', width: '45px', height: '45px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '20px', boxShadow: '0 4px 10px rgba(0,0,0,0.2)' }}>
@@ -1156,6 +1256,7 @@ function App() {
                     <div style={{ background: `linear-gradient(90deg, ${CHART_COLORS[index]}, ${CHART_COLORS[(index + 1) % CHART_COLORS.length]})`, width: `${crop.suitability}%`, height: '100%', transition: 'width 0.8s ease' }}></div>
                   </div>
                 </div>
+                
 
                 {/* Key Info Grid */}
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '20px' }}>
@@ -1201,12 +1302,20 @@ function App() {
         <div style={{ background: 'rgba(255,255,255,0.95)', padding: '20px 0', boxShadow: '0 2px 10px rgba(0,0,0,0.1)' }}>
           <div style={{ maxWidth: '1400px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0 20px' }}>
             <h1 style={{ color: '#2d5016', margin: 0, fontSize: '28px', fontWeight: 'bold' }}>🌱 Complete Crops Database (29 Crops)</h1>
-            <button 
-              onClick={() => setCurrentView('home')} 
-              style={{ background: '#4a7c2c', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}
-            >
-              ← Home
-            </button>
+            <div style={{ display: 'flex', gap: '10px' }}>
+  <button 
+    onClick={() => setCurrentView('home')} 
+    style={{ background: '#4a7c2c', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}
+  >
+    ← Home
+  </button>
+  <button 
+    onClick={() => setCurrentView('disease')} 
+    style={{ background: '#16a34a', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}
+  >
+    🔬 Disease Detector
+  </button>
+</div>
           </div>
         </div>
 
@@ -1263,7 +1372,7 @@ function App() {
     if (!selectedCrop) return null;
 
     return (
-      <div style={{ minHeight: '100vh', background: '#d8f3ffff' }}>
+      <div style={{ minHeight: '100vh', background: '#f5f5f5' }}>
         {/* Sticky Header */}
         <div style={{ background: 'linear-gradient(135deg, #2d5016, #4a7c2c)', padding: '25px 0', boxShadow: '0 4px 15px rgba(0,0,0,0.2)', position: 'sticky', top: 0, zIndex: 100 }}>
           <div style={{ maxWidth: '1400px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0 20px' }}>
@@ -1274,12 +1383,20 @@ function App() {
                 <p style={{ color: '#c8e6c9', margin: '5px 0 0 0', fontSize: '15px', fontStyle: 'italic' }}>{selectedCrop.scientificName || selectedCrop.season}</p>
               </div>
             </div>
-            <button 
-              onClick={() => setCurrentView(recommendations.length > 0 ? 'results' : 'browse')} 
-              style={{ background: 'rgba(255,255,255,0.95)', color: '#2d5016', border: 'none', padding: '14px 28px', borderRadius: '10px', cursor: 'pointer', fontWeight: 'bold', fontSize: '15px', boxShadow: '0 4px 12px rgba(0,0,0,0.2)' }}
-            >
-              ← Back
-            </button>
+            <div style={{ display: 'flex', gap: '10px' }}>
+  <button 
+    onClick={() => setCurrentView(recommendations.length > 0 ? 'results' : 'browse')} 
+    style={{ background: 'rgba(255,255,255,0.95)', color: '#2d5016', border: 'none', padding: '14px 28px', borderRadius: '10px', cursor: 'pointer', fontWeight: 'bold', fontSize: '15px', boxShadow: '0 4px 12px rgba(0,0,0,0.2)' }}
+  >
+    ← Back
+  </button>
+  <button 
+    onClick={() => setCurrentView('disease')} 
+    style={{ background: '#16a34a', color: 'white', border: 'none', padding: '14px 28px', borderRadius: '10px', cursor: 'pointer', fontWeight: 'bold', fontSize: '15px', boxShadow: '0 4px 12px rgba(0,0,0,0.2)' }}
+  >
+    🔬 Disease Detector
+  </button>
+</div>
           </div>
         </div>
 
@@ -1563,6 +1680,8 @@ function App() {
     </div>
   </div>
 </div>
+          
+          
 
           {/* Nutrient Requirements Radar Chart */}
           <div style={{ background: 'white', borderRadius: '20px', padding: '40px', marginBottom: '30px', boxShadow: '0 8px 25px rgba(0,0,0,0.08)' }}>
@@ -1825,14 +1944,18 @@ function App() {
     );
   };
   // RENDER CURRENT VIEW
-  return (
-    <div style={{ fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' }}>
-      {currentView === 'home' && <HomePage />}
-      {currentView === 'results' && <ResultsPage />}
-      {currentView === 'browse' && <BrowsePage />}
-      {currentView === 'detail' && <DetailPage />}
-    </div>
-  );
+return (
+  <div style={{ fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' }}>
+    {currentView === 'home' && <HomePage />}
+    {currentView === 'results' && <ResultsPage />}
+    {currentView === 'browse' && <BrowsePage />}
+    {currentView === 'detail' && <DetailPage />}
+    {currentView === 'disease' && <DiseaseDetection onBack={() => setCurrentView('home')} />}
+       {currentView === 'schemes' && <GovernmentSchemes onBack={() => setCurrentView('home')} />}
+       {/* ADD CHATBOT HERE - Available on ALL pages */}
+    <Chatbot />
+  </div>
+);
 }
 
 export default App;
